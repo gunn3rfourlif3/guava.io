@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import DeviceArt from "@/components/DeviceArt";
@@ -14,7 +15,15 @@ export async function generateMetadata({ params }: PageProps<"/shop/[slug]">) {
   return { title: p ? `${p.name} — Guava.io` : "Not found" };
 }
 
-export default async function ProductPage({ params }: PageProps<"/shop/[slug]">) {
+export default function ProductPage({ params }: PageProps<"/shop/[slug]">) {
+  return (
+    <Suspense fallback={<div className="mx-auto h-[70vh] max-w-7xl px-6 py-12" aria-busy="true" />}>
+      <ProductDetail params={params} />
+    </Suspense>
+  );
+}
+
+async function ProductDetail({ params }: { params: PageProps<"/shop/[slug]">["params"] }) {
   const { slug } = await params;
   const p = getProduct(slug);
   if (!p) notFound();
