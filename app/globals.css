@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #0b0c0e;
+  --color-vault: #12151a;
+  --color-gunmetal: #2a3138;
+  --color-steel: #37474f;
+  --color-haze: #c1cae0;
+  --color-mist: #eef1f8;
+  --color-paper: #f8f9fd;
+  --color-guava: #ff5c8a;
+  --color-guava-deep: #e23d6c;
+  --color-lime: #c8f560;
+  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+:root {
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* circuit-grid backdrop used on dark "vault" sections */
+.bg-grid {
+  background-color: var(--color-ink);
+  background-image:
+    linear-gradient(rgba(200, 245, 96, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200, 245, 96, 0.045) 1px, transparent 1px),
+    radial-gradient(60% 50% at 75% 40%, rgba(255, 92, 138, 0.16), transparent 70%);
+  background-size: 48px 48px, 48px 48px, 100% 100%;
+}
+
+/* registration marks, like the corner crosshairs on the brand board */
+.reg::before,
+.reg::after {
+  content: "+";
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.35);
+}
+.reg::before { top: 14px; left: 16px; }
+.reg::after { bottom: 14px; right: 16px; }
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.glass {
+  background: rgba(238, 241, 248, 0.82);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 30px rgba(10, 12, 14, 0.18);
+}

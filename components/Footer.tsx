@@ -1,0 +1,31 @@
+import Link from "next/link";
+
+export default function Footer() {
+  return (
+    <footer className="bg-ink text-white/70">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-4">
+        <div className="md:col-span-2">
+          <p className="text-2xl font-bold text-white">guava<span className="text-guava">.io</span></p>
+          <p className="mt-3 max-w-sm text-sm">
+            Retro-modern-futuristic hardware. Curated devices with real materials, real switches and a little 1985 in the soul.
+          </p>
+        </div>
+        <div className="space-y-2 text-sm">
+          <p className="label text-white">Shop</p>
+          <Link href="/shop" className="block hover:text-lime">All devices</Link>
+          <Link href="/shop?cat=Audio" className="block hover:text-lime">Audio</Link>
+          <Link href="/shop?cat=Wearables" className="block hover:text-lime">Wearables</Link>
+        </div>
+        <div className="space-y-2 text-sm">
+          <p className="label text-white">Support</p>
+          <p>Shipping &amp; returns</p>
+          <p>Warranty</p>
+          <p>Contact</p>
+        </div>
+      </div>
+      <div className="border-t border-white/10 py-5 text-center">
+        <p className="label text-white/40">© 2026 Guava.io — Johannesburg</p>
+      </div>
+    </footer>
+  );
+}
