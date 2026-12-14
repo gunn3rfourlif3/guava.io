@@ -40,6 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-_to_delete/
-
+!.env.example
 _to_delete/

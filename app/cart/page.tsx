@@ -1,12 +1,47 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import DeviceArt from "@/components/DeviceArt";
 import { useCart } from "@/components/CartProvider";
 import { formatPrice, getProduct } from "@/lib/products";
+import { SHIPPING_FLAT } from "@/lib/pricing";
 
 export default function CartPage() {
   const { lines, subtotal, setQty, remove, clear } = useCart();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function checkout() {
+    setBusy(true);
+    setError("");
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lines: Object.entries(lines).map(([slug, qty]) => ({ slug, qty })) }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? "Checkout failed");
+      // PayFast takes a form POST, so build and submit one.
+      const form = document.createElement("form");
+      form.method = "POST";
+      form.action = data.action;
+      for (const [name, value] of data.fields as [string, string][]) {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = name;
+        input.value = value;
+        form.appendChild(input);
+      }
+      document.body.appendChild(form);
+      form.submit();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Something went wrong");
+      setBusy(false);
+    }
+  }
+
   const items = Object.entries(lines).flatMap(([slug, qty]) => {
     const product = getProduct(slug);
     return product ? [{ product, qty }] : [];
@@ -56,10 +91,23 @@ export default function CartPage() {
               <span className="text-white/70">Subtotal</span>
               <span className="font-mono">{formatPrice(subtotal)}</span>
             </div>
-            <p className="mt-2 text-sm text-white/50">Shipping calculated at checkout.</p>
-            <button disabled className="mt-6 w-full cursor-not-allowed rounded-full bg-white/15 py-3.5 font-semibold text-white/60">
-              Checkout — coming soon
+            <div className="mt-2 flex justify-between">
+              <span className="text-white/70">Shipping</span>
+              <span className="font-mono">{formatPrice(SHIPPING_FLAT)}</span>
+            </div>
+            <div className="mt-4 flex justify-between border-t border-white/15 pt-4 text-lg font-semibold">
+              <span>Total</span>
+              <span className="font-mono">{formatPrice(subtotal + SHIPPING_FLAT)}</span>
+            </div>
+            <button
+              onClick={checkout}
+              disabled={busy}
+              className="mt-6 w-full rounded-full bg-guava py-3.5 font-semibold text-ink transition hover:bg-lime disabled:opacity-60"
+            >
+              {busy ? "Redirecting to PayFast…" : "Pay with PayFast"}
             </button>
+            {error && <p className="mt-3 text-sm text-guava">{error}</p>}
+            <p className="mt-3 text-xs text-white/40">Secure payment by PayFast. Prices in ZAR.</p>
             <button onClick={clear} className="label mt-4 w-full text-white/50 hover:text-guava">
               Clear cart
             </button>
