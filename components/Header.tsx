@@ -1,11 +1,10 @@
 import Link from "next/link";
 import CartLink from "./CartLink";
+import { categories } from "@/lib/products";
 
 const nav = [
   { href: "/shop", label: "Shop" },
-  { href: "/shop?cat=Audio", label: "Audio" },
-  { href: "/shop?cat=Security", label: "Security" },
-  { href: "/shop?cat=Computing", label: "Computing" },
+  ...categories.map((c) => ({ href: `/shop?cat=${encodeURIComponent(c)}`, label: c })),
 ];
 
 export default function Header() {

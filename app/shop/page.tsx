@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import ShopGrid from "@/components/ShopGrid";
 
-export const metadata = { title: "Shop — Guava.io" };
+export const metadata = { title: "Shop" };
 
 export default function Shop() {
   return (

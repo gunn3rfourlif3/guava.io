@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { payfastConfig, sign } from "@/lib/payfast";
 import { priceCart, type CartLine } from "@/lib/pricing";
+import { createOrder } from "@/lib/orders";
 
 export async function POST(req: Request) {
   let lines: CartLine[];
@@ -16,6 +17,16 @@ export async function POST(req: Request) {
 
   const cfg = payfastConfig();
   const orderId = randomUUID();
+  await createOrder({
+    id: orderId,
+    createdAt: new Date().toISOString(),
+    status: "pending",
+    items: cart.items.map((i) => ({ slug: i.product.slug, name: i.product.name, qty: i.qty, unitPrice: i.product.price as number })),
+    subtotal: cart.subtotal,
+    shipping: cart.shipping,
+    total: cart.total,
+  });
+
   const itemName = `Guava.io order (${cart.items.reduce((n, i) => n + i.qty, 0)} items)`;
   const description = cart.items.map((i) => `${i.qty} x ${i.product.name}`).join(", ").slice(0, 255);
 
@@ -23,7 +34,7 @@ export async function POST(req: Request) {
   const fields: [string, string][] = [
     ["merchant_id", cfg.merchantId],
     ["merchant_key", cfg.merchantKey],
-    ["return_url", `${cfg.siteUrl}/checkout/success`],
+    ["return_url", `${cfg.siteUrl}/checkout/success?order=${orderId}`],
     ["cancel_url", `${cfg.siteUrl}/checkout/cancelled`],
     ["notify_url", `${cfg.siteUrl}/api/payfast/notify`],
     ["m_payment_id", orderId],

@@ -30,7 +30,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         // keep only known products with sane quantities
         const clean: Lines = {};
         for (const [slug, q] of Object.entries(parsed)) {
-          if (getProduct(slug) && Number.isInteger(q) && q > 0) clean[slug] = Math.min(q, 10);
+          if (getProduct(slug)?.price != null && Number.isInteger(q) && q > 0) clean[slug] = Math.min(q, 10);
         }
         setLines(clean);
       }

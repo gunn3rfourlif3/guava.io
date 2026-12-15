@@ -4,13 +4,13 @@ import ProductCard from "@/components/ProductCard";
 import { categories, products } from "@/lib/products";
 
 const callouts = [
-  { text: "Machined titanium shell", cls: "left-0 top-10" },
-  { text: "24-bit / 96 kHz capture", cls: "right-0 top-1/3" },
-  { text: "On-device AI assistant", cls: "bottom-10 left-6" },
+  { text: "Core Ultra · up to 64 GB", cls: "left-0 top-10" },
+  { text: "Thunderbolt 4 / USB4", cls: "right-0 top-1/3" },
+  { text: "435 g aluminium unibody", cls: "bottom-10 left-6" },
 ];
 
 export default function Home() {
-  const featured = products.slice(0, 3);
+  const featured = products.filter((p) => p.featured).slice(0, 3);
   return (
     <>
       {/* HERO — dark vault */}
@@ -24,13 +24,13 @@ export default function Home() {
               <span className="text-guava">yesterday&rsquo;s soul.</span>
             </h1>
             <p className="mt-6 max-w-lg text-lg text-white/70">
-              Guava curates gadgets that feel like the future promised in 1985: real switches, real metal, real personality.
+              Pocket workstations, maker boards, audiophile DACs and rugged phones: gadgets with the swagger of the future we were promised in 1985.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/shop" className="rounded-full bg-guava px-7 py-3.5 font-semibold text-ink transition hover:bg-lime">
                 Shop devices →
               </Link>
-              <Link href="/shop/tp-7-voice-recorder" className="rounded-full border border-white/30 px-7 py-3.5 font-semibold transition hover:border-lime hover:text-lime">
+              <Link href="/shop/khadas-mind-2" className="rounded-full border border-white/30 px-7 py-3.5 font-semibold transition hover:border-lime hover:text-lime">
                 This week&rsquo;s drop
               </Link>
             </div>
@@ -38,7 +38,7 @@ export default function Home() {
 
           <div className="relative mx-auto aspect-square w-full max-w-md">
             <div className="absolute inset-6 rounded-full bg-guava/20 blur-3xl" />
-            <DeviceArt kind="recorder" tone="light" className="relative h-full w-full drop-shadow-2xl" />
+            <DeviceArt kind="minipc" tone="light" className="relative h-full w-full drop-shadow-2xl" />
             {callouts.map((c) => (
               <span key={c.text} className={`glass label absolute rounded-xl px-3 py-2 text-ink ${c.cls}`}>
                 {c.text}
@@ -89,9 +89,9 @@ export default function Home() {
       <section className="bg-grid relative text-white">
         <div className="mx-auto grid max-w-7xl gap-px px-6 py-16 md:grid-cols-3">
           {[
-            ["Real materials", "Titanium, aluminium and glass. No hollow plastic nostalgia."],
-            ["Curated, not crowded", "Every device is tested on our bench before it hits the shelf."],
-            ["Warranty-backed", "Local support and a clear returns policy, always."],
+            ["Specs you can check", "Every listing links to its source, so you can verify before you buy."],
+            ["Curated, not crowded", "A short list of hardware worth owning, not a warehouse of everything."],
+            ["Local support", "Johannesburg-based, with clear warranty and returns terms."],
           ].map(([t, d]) => (
             <div key={t} className="border-l border-white/15 px-6 py-4">
               <p className="label text-lime">{t}</p>

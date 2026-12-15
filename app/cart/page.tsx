@@ -44,7 +44,7 @@ export default function CartPage() {
 
   const items = Object.entries(lines).flatMap(([slug, qty]) => {
     const product = getProduct(slug);
-    return product ? [{ product, qty }] : [];
+    return product && product.price !== null ? [{ product: { ...product, price: product.price }, qty }] : [];
   });
 
   return (
@@ -107,7 +107,7 @@ export default function CartPage() {
               {busy ? "Redirecting to PayFast…" : "Pay with PayFast"}
             </button>
             {error && <p className="mt-3 text-sm text-guava">{error}</p>}
-            <p className="mt-3 text-xs text-white/40">Secure payment by PayFast. Prices in ZAR.</p>
+            <p className="mt-3 text-xs text-white/55">Secure payment by PayFast. Prices in ZAR.</p>
             <button onClick={clear} className="label mt-4 w-full text-white/50 hover:text-guava">
               Clear cart
             </button>

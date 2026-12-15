@@ -9,10 +9,10 @@ export type CartLine = { slug: string; qty: number };
 export function priceCart(lines: CartLine[]) {
   const items = lines.flatMap(({ slug, qty }) => {
     const product = getProduct(slug);
-    if (!product || !Number.isInteger(qty) || qty < 1 || qty > 10) return [];
+    if (!product || product.price === null || !Number.isInteger(qty) || qty < 1 || qty > 10) return [];
     return [{ product, qty }];
   });
-  const subtotal = items.reduce((s, i) => s + i.product.price * i.qty, 0);
+  const subtotal = items.reduce((s, i) => s + (i.product.price as number) * i.qty, 0);
   const shipping = items.length ? SHIPPING_FLAT : 0;
   return { items, subtotal, shipping, total: subtotal + shipping };
 }

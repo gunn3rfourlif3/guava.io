@@ -1,6 +1,6 @@
 import DeviceArt from "@/components/DeviceArt";
 
-export const metadata = { title: "Brand — Guava.io" };
+export const metadata = { title: "Brand" };
 
 const palette = [
   { name: "Stealth Ink", hex: "#0B0C0E", bg: "bg-ink", text: "text-white" },
@@ -11,9 +11,9 @@ const palette = [
 ];
 
 const tags = [
-  { t: "Machined shells", cls: "left-6 top-6" },
-  { t: "Tactile controls", cls: "right-6 top-6" },
-  { t: "Cold-storage security", cls: "left-1/3 bottom-6" },
+  { t: "Pocket workstations", cls: "left-6 top-6" },
+  { t: "Built-tough phones", cls: "right-6 top-6" },
+  { t: "Audiophile gear", cls: "left-1/3 bottom-6" },
 ];
 
 export default function Brand() {
@@ -25,9 +25,9 @@ export default function Brand() {
         <div className="mt-8 grid gap-8 lg:grid-cols-3">
           <div className="relative min-h-[420px] rounded-3xl border border-white/10 bg-white/[0.03] p-6 lg:col-span-2">
             <div className="grid h-full grid-cols-3 place-items-center gap-2">
-              <DeviceArt kind="wallet" tone="dark" className="h-52 w-52" />
-              <DeviceArt kind="recorder" tone="light" className="h-72 w-72" />
-              <DeviceArt kind="watch" tone="dark" className="h-52 w-52" />
+              <DeviceArt kind="dac" tone="dark" className="h-52 w-52" />
+              <DeviceArt kind="minipc" tone="light" className="h-72 w-72" />
+              <DeviceArt kind="phone" tone="dark" className="h-52 w-52" />
             </div>
             {tags.map((c) => (
               <span key={c.t} className={`glass label absolute rounded-xl px-3 py-2 text-ink ${c.cls}`}>{c.t}</span>

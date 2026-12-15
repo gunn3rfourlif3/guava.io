@@ -4,9 +4,18 @@ import { useState } from "react";
 import Link from "next/link";
 import { useCart } from "./CartProvider";
 
-export default function AddToCart({ slug }: { slug: string }) {
+export default function AddToCart({ slug, available = true }: { slug: string; available?: boolean }) {
   const { add } = useCart();
   const [added, setAdded] = useState(false);
+
+  if (!available) {
+    return (
+      <div className="mt-8">
+        <button disabled className="cursor-not-allowed rounded-full bg-haze px-8 py-4 font-semibold text-steel">Price coming soon</button>
+        <p className="mt-3 text-sm text-steel">Not yet on sale. Check back shortly.</p>
+      </div>
+    );
+  }
 
   return (
     <div className="mt-8 flex flex-wrap items-center gap-4">

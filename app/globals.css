@@ -9,7 +9,7 @@
   --color-mist: #eef1f8;
   --color-paper: #f8f9fd;
   --color-guava: #ff5c8a;
-  --color-guava-deep: #e23d6c;
+  --color-guava-deep: #c92a5a;
   --color-lime: #c8f560;
   --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
@@ -61,4 +61,17 @@ body {
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.7);
   box-shadow: 0 8px 30px rgba(10, 12, 14, 0.18);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-guava);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

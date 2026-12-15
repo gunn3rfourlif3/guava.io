@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { categories } from "@/lib/products";
 
 export default function Footer() {
   return (
@@ -7,14 +8,15 @@ export default function Footer() {
         <div className="md:col-span-2">
           <p className="text-2xl font-bold text-white">guava<span className="text-guava">.io</span></p>
           <p className="mt-3 max-w-sm text-sm">
-            Retro-modern-futuristic hardware. Curated devices with real materials, real switches and a little 1985 in the soul.
+            Retro-modern-futuristic hardware: pocket workstations, maker boards, audiophile gear and rugged phones, curated in Johannesburg.
           </p>
         </div>
         <div className="space-y-2 text-sm">
           <p className="label text-white">Shop</p>
           <Link href="/shop" className="block hover:text-lime">All devices</Link>
-          <Link href="/shop?cat=Audio" className="block hover:text-lime">Audio</Link>
-          <Link href="/shop?cat=Wearables" className="block hover:text-lime">Wearables</Link>
+          {categories.map((c) => (
+            <Link key={c} href={`/shop?cat=${encodeURIComponent(c)}`} className="block hover:text-lime">{c}</Link>
+          ))}
         </div>
         <div className="space-y-2 text-sm">
           <p className="label text-white">Support</p>
@@ -24,7 +26,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10 py-5 text-center">
-        <p className="label text-white/40">© 2026 Guava.io — Johannesburg</p>
+        <p className="label text-white/55">© 2026 Guava.io — Johannesburg</p>
       </div>
     </footer>
   );

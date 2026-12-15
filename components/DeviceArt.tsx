@@ -84,6 +84,69 @@ export default function DeviceArt({ kind, tone = "light", className }: Props) {
           <rect x="188" y="104" width="8" height="24" rx="3" fill={edge} />
         </g>
       )}
+      {kind === "minipc" && (
+        <g>
+          <ellipse cx="120" cy="196" rx="84" ry="12" fill={ink} opacity=".15" />
+          <path d="M52 92 L188 92 L204 118 L36 118 Z" fill={tone === "light" ? "#f4f7ff" : "#3a444d"} stroke={edge} />
+          <rect x="36" y="118" width="168" height="62" rx="9" fill={`url(#g-${kind}-${tone})`} stroke={edge} />
+          <rect x="52" y="140" width="26" height="9" rx="3" fill={ink} />
+          <rect x="84" y="140" width="26" height="9" rx="3" fill={ink} />
+          <rect x="116" y="140" width="14" height="9" rx="3" fill={ink} />
+          <circle cx="182" cy="144" r="4" fill={lime} />
+          <text x="52" y="168" fontSize="9" fontFamily="monospace" letterSpacing="3" fill={edge}>MIND 2</text>
+        </g>
+      )}
+      {kind === "sbc" && (
+        <g>
+          <ellipse cx="120" cy="198" rx="84" ry="10" fill={ink} opacity=".15" />
+          <rect x="34" y="62" width="172" height="124" rx="10" fill={tone === "light" ? "#2a3138" : "#1b2127"} stroke={edge} />
+          <rect x="50" y="78" width="70" height="56" rx="4" fill={edge} />
+          {Array.from({ length: 7 }).map((_, i) => (
+            <line key={i} x1={56 + i * 9} x2={56 + i * 9} y1="82" y2="130" stroke={ink} strokeWidth="2" opacity=".5" />
+          ))}
+          <rect x="132" y="82" width="30" height="30" rx="3" fill={ink} stroke={lime} strokeWidth="1.5" />
+          <rect x="168" y="82" width="24" height="14" rx="2" fill={edge} />
+          <rect x="168" y="102" width="24" height="14" rx="2" fill={edge} />
+          <rect x="50" y="146" width="40" height="28" rx="3" fill={edge} />
+          <rect x="132" y="130" width="60" height="6" rx="2" fill={accent} />
+          {Array.from({ length: 10 }).map((_, i) => (
+            <rect key={i} x={98 + i * 9} y="152" width="5" height="22" rx="1" fill="#d9b44a" />
+          ))}
+          {[[40, 68], [200, 68], [40, 180], [200, 180]].map(([x, y]) => (
+            <circle key={`${x}${y}`} cx={x} cy={y} r="3" fill={ink} stroke={edge} />
+          ))}
+        </g>
+      )}
+      {kind === "dac" && (
+        <g>
+          <ellipse cx="120" cy="190" rx="84" ry="10" fill={ink} opacity=".15" />
+          <rect x="30" y="88" width="180" height="90" rx="10" fill={`url(#g-${kind}-${tone})`} stroke={edge} />
+          <circle cx="82" cy="133" r="26" fill={ink} stroke={edge} strokeWidth="2" />
+          <line x1="82" y1="133" x2="94" y2="119" stroke={lime} strokeWidth="3" strokeLinecap="round" />
+          <circle cx="152" cy="118" r="8" fill={ink} stroke={edge} />
+          <circle cx="152" cy="118" r="3" fill={edge} />
+          <circle cx="178" cy="118" r="11" fill={ink} stroke={edge} />
+          <circle cx="178" cy="118" r="5" fill={edge} />
+          <rect x="140" y="146" width="58" height="8" rx="3" fill={ink} />
+          <rect x="144" y="148" width="24" height="4" fill={accent} />
+          <text x="42" y="104" fontSize="8" fontFamily="monospace" letterSpacing="2" fill={edge}>TONE2 PRO</text>
+        </g>
+      )}
+      {kind === "phone" && (
+        <g>
+          <ellipse cx="120" cy="222" rx="50" ry="6" fill={ink} opacity=".15" />
+          <rect x="68" y="14" width="104" height="204" rx="18" fill={tone === "light" ? "#2a3138" : "#1b2127"} stroke={edge} strokeWidth="2" />
+          {[[68, 14], [172, 14], [68, 218], [172, 218]].map(([x, y]) => (
+            <circle key={`${x}${y}`} cx={x + (x < 120 ? 10 : -10)} cy={y + (y < 100 ? 10 : -10)} r="7" fill={accent} opacity=".9" />
+          ))}
+          <rect x="78" y="30" width="84" height="164" rx="8" fill={ink} />
+          <rect x="86" y="44" width="48" height="6" rx="2" fill={lime} />
+          <rect x="86" y="58" width="68" height="4" rx="2" fill={edge} opacity=".6" />
+          <rect x="86" y="68" width="56" height="4" rx="2" fill={edge} opacity=".6" />
+          <circle cx="120" cy="150" r="22" fill="none" stroke={lime} strokeWidth="2" strokeDasharray="4 5" />
+          <circle cx="120" cy="150" r="5" fill={accent} />
+        </g>
+      )}
       {kind === "speaker" && (
         <g>
           <ellipse cx="120" cy="196" rx="76" ry="14" fill={ink} opacity=".15" />

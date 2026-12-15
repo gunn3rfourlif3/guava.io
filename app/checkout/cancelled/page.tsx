@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export const metadata = { title: "Checkout cancelled — Guava.io" };
+export const metadata = { title: "Checkout cancelled" };
 
 export default function Cancelled() {
   return (
