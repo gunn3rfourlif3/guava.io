@@ -1,5 +1,6 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
+import type { Address, Customer } from "./checkout-schema";
 
 export type OrderStatus = "pending" | "paid" | "failed" | "cancelled";
 
@@ -11,6 +12,8 @@ export type Order = {
   subtotal: number;
   shipping: number;
   total: number;
+  customer: Customer;
+  address: Address;
   paidAt?: string;
   payfastPaymentId?: string;
 };

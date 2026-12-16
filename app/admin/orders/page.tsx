@@ -34,14 +34,19 @@ export default function AdminOrders() {
       {orders && (
         <table className="mt-8 w-full text-left text-sm">
           <thead className="label text-steel">
-            <tr><th className="py-2">Placed</th><th>Order</th><th>Items</th><th>Total</th><th>Status</th></tr>
+            <tr><th className="py-2">Placed</th><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr>
           </thead>
           <tbody className="divide-y divide-haze">
-            {orders.length === 0 && <tr><td colSpan={5} className="py-6 text-steel">No orders yet.</td></tr>}
+            {orders.length === 0 && <tr><td colSpan={6} className="py-6 text-steel">No orders yet.</td></tr>}
             {orders.map((o) => (
               <tr key={o.id} className="align-top">
                 <td className="py-3 font-mono">{new Date(o.createdAt).toLocaleString("en-ZA")}</td>
                 <td className="font-mono">{o.id.slice(0, 8)}</td>
+                <td className="pr-4">
+                  {o.customer.firstName} {o.customer.lastName}
+                  <br /><span className="text-steel">{o.customer.email} · {o.customer.phone}</span>
+                  <br /><span className="text-steel">{[o.address.line1, o.address.line2, o.address.suburb, o.address.city, o.address.province, o.address.postalCode].filter(Boolean).join(", ")}</span>
+                </td>
                 <td>{o.items.map((i) => `${i.qty} × ${i.name}`).join(", ")}</td>
                 <td className="font-mono">{formatPrice(o.total)}</td>
                 <td><span className={`label rounded-full px-3 py-1 ${o.status === "paid" ? "bg-lime text-ink" : "bg-mist text-steel"}`}>{o.status}</span></td>

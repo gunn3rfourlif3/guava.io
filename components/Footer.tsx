@@ -23,6 +23,7 @@ export default function Footer() {
           <Link href="/delivery" className="block hover:text-lime">Delivery</Link>
           <Link href="/warranty-returns" className="block hover:text-lime">Warranty &amp; returns</Link>
           <Link href="/contact" className="block hover:text-lime">Contact</Link>
+          <Link href="/privacy" className="block hover:text-lime">Privacy notice</Link>
         </div>
       </div>
       <div className="border-t border-white/10 py-5 text-center">

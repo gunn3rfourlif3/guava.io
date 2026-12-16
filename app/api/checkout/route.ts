@@ -2,18 +2,25 @@ import { randomUUID } from "node:crypto";
 import { payfastConfig, sign } from "@/lib/payfast";
 import { priceCart, type CartLine } from "@/lib/pricing";
 import { createOrder } from "@/lib/orders";
+import { parseCheckout } from "@/lib/checkout-schema";
 
 export async function POST(req: Request) {
   let lines: CartLine[];
+  let body: unknown;
   try {
-    const body = await req.json();
-    lines = Array.isArray(body?.lines) ? body.lines : [];
+    body = await req.json();
+    const l = (body as { lines?: unknown })?.lines;
+    lines = Array.isArray(l) ? l : [];
   } catch {
     return Response.json({ error: "Invalid request" }, { status: 400 });
   }
 
   const cart = priceCart(lines);
   if (cart.items.length === 0) return Response.json({ error: "Cart is empty" }, { status: 400 });
+
+  const details = parseCheckout(body);
+  if (!details.ok) return Response.json({ error: details.error }, { status: 400 });
+  const { customer, address } = details;
 
   const cfg = payfastConfig();
   const orderId = randomUUID();
@@ -25,6 +32,8 @@ export async function POST(req: Request) {
     subtotal: cart.subtotal,
     shipping: cart.shipping,
     total: cart.total,
+    customer,
+    address,
   });
 
   const itemName = `Guava.io order (${cart.items.reduce((n, i) => n + i.qty, 0)} items)`;
@@ -37,6 +46,10 @@ export async function POST(req: Request) {
     ["return_url", `${cfg.siteUrl}/checkout/success?order=${orderId}`],
     ["cancel_url", `${cfg.siteUrl}/checkout/cancelled`],
     ["notify_url", `${cfg.siteUrl}/api/payfast/notify`],
+    ["name_first", customer.firstName],
+    ["name_last", customer.lastName],
+    ["email_address", customer.email],
+    ["cell_number", customer.phone],
     ["m_payment_id", orderId],
     ["amount", cart.total.toFixed(2)],
     ["item_name", itemName],

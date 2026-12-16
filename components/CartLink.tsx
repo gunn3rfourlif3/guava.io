@@ -6,7 +6,7 @@ import { useCart } from "./CartProvider";
 export default function CartLink() {
   const { count } = useCart();
   return (
-    <Link href="/cart" className="label rounded-full border border-white/25 px-4 py-2 transition hover:border-lime hover:text-lime">
+    <Link href="/cart" className="label rounded-full bg-ink px-5 py-2.5 text-white transition hover:bg-guava hover:text-ink">
       Cart [{count}]
     </Link>
   );

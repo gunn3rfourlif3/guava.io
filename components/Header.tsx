@@ -9,7 +9,7 @@ const nav = [
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-ink/85 text-white backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-haze/60 bg-paper/85 text-ink backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         <Link href="/" className="flex items-center gap-2 text-lg font-bold tracking-tight">
           <span className="grid h-7 w-7 place-items-center rounded-full bg-guava text-ink">
@@ -19,7 +19,7 @@ export default function Header() {
         </Link>
         <nav className="hidden gap-8 md:flex">
           {nav.map((n) => (
-            <Link key={n.label} href={n.href} className="label text-white/70 transition hover:text-lime">
+            <Link key={n.label} href={n.href} className="label text-steel transition hover:text-guava-deep">
               {n.label}
             </Link>
           ))}
