@@ -17,13 +17,13 @@ export default function ProductCard({ product }: { product: Product }) {
           <span key={c.title} className="label rounded-full border border-haze bg-white px-2.5 py-1 text-[10px] text-steel">{c.title}</span>
         ))}
       </div>
-      <div className="mt-4 flex items-start justify-between gap-4">
+      <div className="mt-4">
         <div>
           <p className="label text-steel">{product.brand} · {product.category}</p>
           <h3 className="mt-1 text-lg font-semibold leading-tight">{product.name}</h3>
           <p className="mt-1 text-sm text-steel">{product.tagline}</p>
         </div>
-        <p className={`shrink-0 text-right font-mono text-sm ${product.price === null ? "text-steel" : "font-medium"}`}>{priceLabel(product.price)}</p>
+        <p className={`mt-3 font-mono text-sm ${product.price === null ? "text-steel" : "font-medium"}`}>{priceLabel(product.price)}</p>
       </div>
     </Link>
   );
