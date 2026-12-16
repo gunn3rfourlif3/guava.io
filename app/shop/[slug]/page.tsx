@@ -61,6 +61,11 @@ async function ProductDetail({ params }: { params: PageProps<"/shop/[slug]">["pa
           <p className={`mt-6 font-mono ${p.price === null ? "text-2xl text-steel" : "text-3xl"}`}>{priceLabel(p.price)}</p>
           <p className="mt-6 max-w-lg text-steel">{p.description}</p>
           <AddToCart slug={p.slug} available={p.price !== null} />
+          <ul className="label mt-8 flex flex-wrap gap-x-6 gap-y-2 text-steel">
+            <li><Link href="/delivery" className="hover:text-guava-deep">Delivery</Link></li>
+            <li><Link href="/warranty-returns" className="hover:text-guava-deep">7-day cooling-off</Link></li>
+            <li><Link href="/warranty-returns" className="hover:text-guava-deep">6-month warranty</Link></li>
+          </ul>
           <dl className="mt-10 divide-y divide-haze border-y border-haze">
             {p.specs.map(([k, v]) => (
               <div key={k} className="flex justify-between py-3">

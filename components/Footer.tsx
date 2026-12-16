@@ -20,9 +20,9 @@ export default function Footer() {
         </div>
         <div className="space-y-2 text-sm">
           <p className="label text-white">Support</p>
-          <p>Shipping &amp; returns</p>
-          <p>Warranty</p>
-          <p>Contact</p>
+          <Link href="/delivery" className="block hover:text-lime">Delivery</Link>
+          <Link href="/warranty-returns" className="block hover:text-lime">Warranty &amp; returns</Link>
+          <Link href="/contact" className="block hover:text-lime">Contact</Link>
         </div>
       </div>
       <div className="border-t border-white/10 py-5 text-center">

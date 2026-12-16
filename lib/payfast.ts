@@ -13,7 +13,7 @@ export function payfastConfig() {
     merchantKey,
     passphrase: process.env.PAYFAST_PASSPHRASE ?? "",
     action: live ? "https://www.payfast.co.za/eng/process" : "https://sandbox.payfast.co.za/eng/process",
-    siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+    siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3100").replace(/\/$/, ""),
   };
 }
 
