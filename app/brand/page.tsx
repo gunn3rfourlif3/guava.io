@@ -39,7 +39,7 @@ export default function Brand() {
               <span className="grid h-11 w-11 place-items-center rounded-full bg-guava">
                 <span className="h-4 w-4 rounded-full bg-lime" />
               </span>
-              <span>guava<span className="text-guava">.io</span></span>
+              <span>guavaa<span className="text-guava">.io</span></span>
             </div>
             <p className="label mt-10 text-white/50">Voice</p>
             <p className="mt-3 text-white/80">Confident, a little nostalgic, never noisy. Specs over slogans.</p>
@@ -51,7 +51,7 @@ export default function Brand() {
         <div className="mt-10 grid gap-10 lg:grid-cols-2">
           <div>
             <p className="label text-white/50">Typography font hierarchy</p>
-            <p className="mt-4 text-6xl font-bold leading-none tracking-tight">GUAVA.IO</p>
+            <p className="mt-4 text-6xl font-bold leading-none tracking-tight">GUAVAA.IO</p>
             <p className="mt-3 text-2xl font-semibold">Space Grotesk — headlines &amp; body</p>
             <p className="mt-6 font-mono text-lg tracking-widest">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
             <p className="font-mono text-lg tracking-widest">0123456789 R3 499</p>

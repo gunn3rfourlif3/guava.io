@@ -15,7 +15,7 @@ export default function Header() {
           <span className="grid h-7 w-7 place-items-center rounded-full bg-guava text-ink">
             <span className="h-2.5 w-2.5 rounded-full bg-lime" />
           </span>
-          <span>guava<span className="text-guava">.io</span></span>
+          <span>guavaa<span className="text-guava">.io</span></span>
         </Link>
         <nav className="hidden gap-8 md:flex">
           {nav.map((n) => (

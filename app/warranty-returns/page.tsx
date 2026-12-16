@@ -2,7 +2,7 @@ import Link from "next/link";
 import PolicyPage from "@/components/PolicyPage";
 import { policy } from "@/lib/policies";
 
-export const metadata = { title: "Warranty & returns", description: "Your cooling-off period, six-month quality warranty and how to return an item to Guava.io." };
+export const metadata = { title: "Warranty & returns", description: "Your cooling-off period, six-month quality warranty and how to return an item to Guavaa.io." };
 
 export default function WarrantyReturns() {
   return (

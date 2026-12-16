@@ -1,4 +1,4 @@
-# Guava.io
+# Guavaa.io
 
 Retro-modern-futuristic hardware store. Next.js (App Router) + TypeScript + Tailwind v4.
 

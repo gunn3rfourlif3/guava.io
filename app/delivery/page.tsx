@@ -3,7 +3,7 @@ import { policy } from "@/lib/policies";
 import { SHIPPING_FLAT } from "@/lib/pricing";
 import { formatPrice } from "@/lib/products";
 
-export const metadata = { title: "Delivery", description: "Delivery costs, dispatch and delivery times for Guava.io orders." };
+export const metadata = { title: "Delivery", description: "Delivery costs, dispatch and delivery times for Guavaa.io orders." };
 
 export default function Delivery() {
   return (

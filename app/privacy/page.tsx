@@ -1,14 +1,14 @@
 import PolicyPage from "@/components/PolicyPage";
 import { policy, contact } from "@/lib/policies";
 
-export const metadata = { title: "Privacy notice", description: "What personal information Guava.io collects when you order, why, and your rights." };
+export const metadata = { title: "Privacy notice", description: "What personal information Guavaa.io collects when you order, why, and your rights." };
 
 export default function Privacy() {
   return (
     <PolicyPage eyebrow="Legal" title="Privacy notice" updated={policy.lastUpdated}>
       <section>
         <h2>Who we are</h2>
-        <p>Guava.io is the responsible party for the personal information described here.{contact.email ? <> You can reach us at <a href={`mailto:${contact.email}`}>{contact.email}</a>.</> : " Contact details are on our contact page."}</p>
+        <p>Guavaa.io is the responsible party for the personal information described here.{contact.email ? <> You can reach us at <a href={`mailto:${contact.email}`}>{contact.email}</a>.</> : " Contact details are on our contact page."}</p>
       </section>
       <section>
         <h2>What we collect</h2>

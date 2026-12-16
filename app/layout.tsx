@@ -11,7 +11,7 @@ const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Guava.io — Retro-modern-futuristic hardware", template: "%s — Guava.io" },
+  title: { default: "Guavaa.io — Retro-modern-futuristic hardware", template: "%s — Guavaa.io" },
   description: siteDescription,
   openGraph: { type: "website", siteName, locale: "en_ZA", description: siteDescription },
   twitter: { card: "summary_large_image" },

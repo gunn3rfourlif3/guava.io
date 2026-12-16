@@ -36,7 +36,7 @@ export async function POST(req: Request) {
     address,
   });
 
-  const itemName = `Guava.io order (${cart.items.reduce((n, i) => n + i.qty, 0)} items)`;
+  const itemName = `Guavaa.io order (${cart.items.reduce((n, i) => n + i.qty, 0)} items)`;
   const description = cart.items.map((i) => `${i.qty} x ${i.product.name}`).join(", ").slice(0, 255);
 
   // Order matters: this is the order PayFast expects when it recomputes the signature.

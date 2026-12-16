@@ -1,7 +1,7 @@
 import PolicyPage from "@/components/PolicyPage";
 import { contact } from "@/lib/policies";
 
-export const metadata = { title: "Contact", description: "Get in touch with Guava.io about an order, a return or a product." };
+export const metadata = { title: "Contact", description: "Get in touch with Guavaa.io about an order, a return or a product." };
 
 export default function Contact() {
   const any = contact.email || contact.phone || contact.whatsapp;

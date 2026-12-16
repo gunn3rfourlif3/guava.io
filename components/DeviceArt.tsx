@@ -43,7 +43,7 @@ export default function DeviceArt({ kind, tone = "light", className }: Props) {
           {[[62, 60], [178, 60], [62, 186], [178, 186]].map(([x, y]) => (
             <circle key={`${x}${y}`} cx={x} cy={y} r="2.5" fill={edge} />
           ))}
-          <text x="68" y="76" fontSize="9" fontFamily="monospace" letterSpacing="2" fill={edge}>GUAVA ZERO</text>
+          <text x="68" y="76" fontSize="9" fontFamily="monospace" letterSpacing="2" fill={edge}>GUAVAA ZERO</text>
         </g>
       )}
       {kind === "radio" && (
