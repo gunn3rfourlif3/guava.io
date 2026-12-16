@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import CartLink from "./CartLink";
+import MobileMenu from "./MobileMenu";
 import { categories } from "@/lib/products";
 
 const nav = [
@@ -24,7 +26,12 @@ export default function Header() {
             </Link>
           ))}
         </nav>
-        <CartLink />
+        <div className="flex items-center gap-3">
+          <Suspense fallback={null}>
+            <MobileMenu items={nav} />
+          </Suspense>
+          <CartLink />
+        </div>
       </div>
     </header>
   );

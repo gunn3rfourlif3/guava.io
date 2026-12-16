@@ -1,16 +1,21 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import ProductCard from "./ProductCard";
 import { categories, products, type Category } from "@/lib/products";
 
 type Sort = "featured" | "price-asc" | "price-desc" | "name";
 
 export default function ShopGrid() {
-  const q = useSearchParams().get("cat");
-  const initial = categories.find((c) => c === q) as Category | undefined;
-  const [cat, setCat] = useState<Category | "All">(initial ?? "All");
+  // The category lives in the URL, so header/footer menu links and the filter buttons stay in sync.
+  const params = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+  const q = params.get("cat");
+  const cat: Category | "All" = (categories.find((c) => c === q) as Category | undefined) ?? "All";
+  const setCat = (c: Category | "All") =>
+    router.replace(c === "All" ? pathname : `${pathname}?cat=${encodeURIComponent(c)}`, { scroll: false });
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<Sort>("featured");
 
