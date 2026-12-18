@@ -1,0 +1,9 @@
+# Caddy gets and renews HTTPS certificates automatically once DNS points here.
+guavaa.io {
+	encode zstd gzip
+	reverse_proxy app:3000
+}
+
+www.guavaa.io {
+	redir https://guavaa.io{uri} permanent
+}
